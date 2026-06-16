@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent MIB Niveau 1 — Formation Officielle</title>
+  <meta name="description" content="Formation officielle Agent MIB Niveau 1 : Gestion et neutralisation des menaces extraterrestres. 17 juin 2026 — Téteghem (59).">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ══ RESET ══ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --void:       #050505;
+      --carbon:     #111111;
+      --panel:      #181818;
+      --silver:     #C8C8C8;
+      --white:      #FFFFFF;
+      --green:      #39FF14;
+      --green-dim:  rgba(57,255,20,0.12);
+      --green-glow: 0 0 18px rgba(57,255,20,0.35), 0 0 40px rgba(57,255,20,0.1);
+      --font-d:     'Orbitron', monospace;
+      --font-b:     'Rajdhani', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--void);
+      color: var(--silver);
+      font-family: var(--font-b);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Subtle scanline */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(0,0,0,0.025) 2px, rgba(0,0,0,0.025) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ══ HEADER ══ */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 20%, rgba(57,255,20,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(57,255,20,0.04) 0%, transparent 60%),
+        var(--void);
+    }
+
+    /* Grid pattern overlay */
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(57,255,20,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57,255,20,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .logo-wrap {
+      position: relative; z-index: 1;
+      margin-bottom: 2.5rem;
+    }
+    .logo-wrap img {
+      height: 72px;
+      filter: brightness(0) invert(1);
+      transition: filter 0.3s;
+    }
+    .logo-wrap img:hover { filter: brightness(0) invert(1) drop-shadow(0 0 12px #39FF14); }
+
+    .badge-classified {
+      position: relative; z-index: 1;
+      display: inline-block;
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-family: var(--font-d);
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      padding: 0.35rem 1.4rem;
+      margin-bottom: 1.8rem;
+      text-transform: uppercase;
+      box-shadow: var(--green-glow);
+    }
+
+    header h1 {
+      position: relative; z-index: 1;
+      font-family: var(--font-d);
+      font-size: clamp(1.8rem, 5.5vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      max-width: 900px;
+      margin: 0 auto 1rem;
+      text-shadow: 0 0 40px rgba(57,255,20,0.25);
+    }
+    header h1 .accent { color: var(--green); }
+
+    .header-sub {
+      position: relative; z-index: 1;
+      font-size: 1.1rem;
+      color: rgba(200,200,200,0.8);
+      max-width: 580px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .chips {
+      position: relative; z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--green-dim);
+      border: 1px solid rgba(57,255,20,0.3);
+      padding: 0.65rem 1.3rem;
+      border-radius: 2px;
+      font-family: var(--font-d);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+    .chip .ci { color: var(--green); }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      color: var(--green);
+      font-size: 1.4rem;
+      animation: bob 2s ease-in-out infinite;
+      opacity: 0.7;
+    }
+    @keyframes bob {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* ══ LAYOUT ══ */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(57,255,20,0.25), transparent);
+    }
+
+    .section {
+      padding: 5.5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: block;
+      font-family: var(--font-d);
+      font-size: 0.55rem;
+      letter-spacing: 0.5em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-family: var(--font-d);
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(57,255,20,0.18);
+    }
+
+    /* ══ OBJECTIFS ══ */
+    .obj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      list-style: none;
+    }
+    .obj-grid li {
+      background: var(--carbon);
+      border-left: 3px solid var(--green);
+      padding: 1.1rem 1.3rem;
+      font-size: 0.97rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      transition: background 0.25s;
+    }
+    .obj-grid li:hover { background: #181818; }
+    .obj-grid li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    /* ══ ACCORDÉON ══ */
+    .accord-list { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .accord-item {
+      border: 1px solid rgba(200,200,200,0.08);
+      border-left: 3px solid var(--green);
+      background: var(--carbon);
+      transition: border-color 0.25s;
+    }
+    .accord-item:hover { border-color: rgba(57,255,20,0.35); border-left-color: var(--green); }
+
+    .accord-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      text-align: left;
+      color: var(--white);
+      font-family: var(--font-b);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .accord-btn:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+    .accord-btn .a-time {
+      font-family: var(--font-d);
+      font-size: 0.6rem;
+      color: var(--green);
+      letter-spacing: 0.12em;
+      margin-left: auto;
+      padding-left: 1rem;
+      flex-shrink: 0;
+    }
+    .accord-btn .a-icon {
+      color: var(--green);
+      font-size: 1.3rem;
+      font-weight: 300;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+      margin-left: 0.8rem;
+    }
+    .accord-item.open .a-icon { transform: rotate(45deg); }
+
+    .accord-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 1.5rem;
+      color: rgba(200,200,200,0.85);
+      font-size: 0.95rem;
+    }
+    .accord-item.open .accord-body {
+      max-height: 250px;
+      padding: 0 1.5rem 1.3rem;
+    }
+
+    /* ══ VIDÉO ══ */
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border: 1px solid rgba(57,255,20,0.2);
+      box-shadow: 0 0 35px rgba(57,255,20,0.08);
+    }
+    .video-wrap iframe {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ══ INFOS PRATIQUES ══ */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.3rem;
+    }
+    .info-card {
+      background: var(--carbon);
+      border: 1px solid rgba(200,200,200,0.07);
+      padding: 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .info-card:hover { border-color: rgba(57,255,20,0.25); }
+    .info-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--green);
+      box-shadow: var(--green-glow);
+    }
+    .info-card h3 {
+      font-family: var(--font-d);
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    .info-card p, .info-card ul { color: rgba(200,200,200,0.85); font-size: 0.95rem; }
+    .info-card ul { list-style: none; }
+    .info-card ul li { padding: 0.2rem 0; }
+    .info-card ul li::before { content: '› '; color: var(--green); }
+
+    /* ══ CARTE ══ */
+    .map-frame {
+      border: 1px solid rgba(57,255,20,0.2);
+      overflow: hidden;
+      box-shadow: 0 0 35px rgba(57,255,20,0.07);
+    }
+    .map-frame iframe {
+      width: 100%; height: 420px;
+      border: none;
+      filter: grayscale(100%) invert(85%) hue-rotate(95deg) brightness(0.8);
+      display: block;
+    }
+
+    /* ══ TÉLÉCHARGEMENTS ══ */
+    .dl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      background: var(--carbon);
+      border: 1px solid rgba(57,255,20,0.28);
+      color: var(--white);
+      padding: 1.3rem 1.8rem;
+      text-decoration: none;
+      font-family: var(--font-d);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      min-width: 220px;
+    }
+    .dl-btn:hover {
+      background: var(--green-dim);
+      border-color: var(--green);
+      box-shadow: var(--green-glow);
+      color: var(--green);
+    }
+    .dl-btn:focus-visible { outline: 2px solid var(--green); }
+    .dl-icon { font-size: 2rem; color: var(--green); flex-shrink: 0; }
+    .dl-meta { font-size: 0.6rem; color: rgba(200,200,200,0.5); margin-top: 3px; letter-spacing: 0.05em; }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(57,255,20,0.12);
+      padding: 3.5rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .footer-in {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      align-items: center;
+    }
+    .footer-brand {
+      font-family: var(--font-d);
+      font-size: 0.55rem;
+      letter-spacing: 0.55em;
+      color: var(--green);
+    }
+    .footer-contact { font-size: 0.92rem; color: rgba(200,200,200,0.8); }
+    .footer-contact strong { color: var(--white); }
+    .footer-contact a { color: rgba(200,200,200,0.8); text-decoration: none; }
+    .footer-contact a:hover { color: var(--green); }
+    .footer-handicap a {
+      color: rgba(200,200,200,0.4);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-handicap a:hover { color: var(--green); }
+    .footer-copy {
+      color: rgba(200,200,200,0.25);
+      font-size: 0.72rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.75rem; }
+      .chips { flex-direction: column; align-items: stretch; }
+      .chip { justify-content: center; }
+      .section { padding: 3.5rem 1rem; }
+      .accord-btn .a-time { display: none; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-cue { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HEADER — HERO
+════════════════════════════════════════════ -->
+<header>
+  <div class="logo-wrap">
+    <img src="logo.png" alt="Logo de l'organisme de formation" onerror="this.style.display='none'">
+  </div>
+
+  <span class="badge-classified">⬛ Dossier classifié · Agent MIB</span>
+
+  <h1>Chasser des <span class="accent">Aliens</span><br>pour MIB</h1>
+
+  <p class="header-sub">
+    Formation officielle · Niveau 1<br>
+    Gestion et neutralisation des menaces extraterrestres
+  </p>
+
+  <div class="chips">
+    <div class="chip"><span class="ci">📅</span>&nbsp;Mardi 17 juin 2026 · 05h00 – 12h00</div>
+    <div class="chip"><span class="ci">📍</span>&nbsp;Rue Van der Meersch · 59229 Téteghem</div>
+    <div class="chip"><span class="ci">⏱</span>&nbsp;7 heures · 1 journée</div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">↓</div>
+</header>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     OBJECTIFS PÉDAGOGIQUES
+════════════════════════════════════════════ -->
+<section class="section" id="objectifs">
+  <span class="section-label">// Protocole de compétences</span>
+  <h2>Objectifs pédagogiques</h2>
+  <ul class="obj-grid">
+    <li>Identifier les principales espèces extraterrestres hostiles recensées par l'agence</li>
+    <li>Appliquer les protocoles MIB de protection des populations civiles</li>
+    <li>Utiliser les équipements fictifs MIB en toute sécurité opérationnelle</li>
+    <li>Coopérer efficacement avec un binôme lors d'une intervention de terrain</li>
+  </ul>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     PROGRAMME ACCORDÉON
+════════════════════════════════════════════ -->
+<section class="section" id="programme">
+  <span class="section-label">// Séquence opérationnelle</span>
+  <h2>Programme de la journée</h2>
+
+  <div class="accord-list">
+
+    <div class="accord-item">
+      <button class="accord-btn" aria-expanded="false">
+        Accueil &amp; découverte des espèces extraterrestres
+        <span class="a-time">09h00 – 10h00</span>
+        <span class="a-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="accord-body" role="region">
+        Tour d'horizon des principales espèces extraterrestres répertoriées dans la base de données MIB. Présentation des participants, règles de confidentialité et introduction aux études de cas inspirées des archives cinématographiques.
+      </div>
+    </div>
+
+    <div class="accord-item">
+      <button class="accord-btn" aria-expanded="false">
+        Reconnaissance des comportements hostiles
+        <span class="a-time">10h00 – 11h00</span>
+        <span class="a-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="accord-body" role="region">
+        Identification des signaux d'alerte et des comportements menaçants. Analyse des déguisements et modes opératoires utilisés par les espèces extraterrestres en environnement urbain. Exercices d'observation et de discrimination rapide.
+      </div>
+    </div>
+
+    <div class="accord-item">
+      <button class="accord-btn" aria-expanded="false">
+        Utilisation des équipements fictifs MIB
+        <span class="a-time">11h00 – 12h00</span>
+        <span class="a-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="accord-body" role="region">
+        Prise en main des dispositifs fictifs de l'agence : neutraliseur de mémoire, détecteur alien de poche, combinaison de protection niveau 3. Démonstrations pratiques et manipulation encadrée par l'Agent formateur.
+      </div>
+    </div>
+
+    <div class="accord-item">
+      <button class="accord-btn" aria-expanded="false">
+        Simulation d'intervention urbaine
+        <span class="a-time">13h00 – 14h30</span>
+        <span class="a-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="accord-body" role="region">
+        Mise en situation scénarisée grandeur nature : intervention fictive dans un environnement urbain reconstituté. Application des protocoles MIB en temps réel, gestion du stress et décision sous contrainte. Débriefing collectif post-simulation.
+      </div>
+    </div>
+
+    <div class="accord-item">
+      <button class="accord-btn" aria-expanded="false">
+        Gestion de crise &amp; protection des civils
+        <span class="a-time">14h30 – 15h30</span>
+        <span class="a-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="accord-body" role="region">
+        Techniques de gestion de crise en situation d'urgence extraterrestre. Coordination avec les autorités fictives, évacuation sécurisée, neutralisation des risques secondaires. Quiz interactif pour valider les acquis en temps réel.
+      </div>
+    </div>
+
+    <div class="accord-item">
+      <button class="accord-btn" aria-expanded="false">
+        Exercices de coopération en binôme — Agent J / Agent K
+        <span class="a-time">15h45 – 16h45</span>
+        <span class="a-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="accord-body" role="region">
+        Travaux pratiques en binôme inspirés du duo emblématique Agent J / Agent K : communication opérationnelle, coordination tactique et partage des rôles. Jeux de rôles et mises en situation collaboratives avec feedback de groupe.
+      </div>
+    </div>
+
+    <div class="accord-item">
+      <button class="accord-btn" aria-expanded="false">
+        Évaluation finale &amp; remise du certificat
+        <span class="a-time">16h45 – 17h00</span>
+        <span class="a-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="accord-body" role="region">
+        Quiz de connaissances final sur l'ensemble des modules. Validation des compétences par observation de l'Agent formateur. Remise solennelle du certificat fictif : <strong>« Agent MIB Niveau 1 – Défenseur de la Terre »</strong>.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     MOT DU FORMATEUR
+════════════════════════════════════════════ -->
+<section class="section" id="formateur">
+  <span class="section-label">// Briefing agent</span>
+  <h2>Mot du formateur</h2>
+  <div class="video-wrap">
+    <iframe
+      src="https://www.youtube.com/embed/UxUTTrU6PA4"
+      title="Présentation de la formation Agent MIB — Will Smith"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     INFORMATIONS PRATIQUES
+════════════════════════════════════════════ -->
+<section class="section" id="infos">
+  <span class="section-label">// Données opérationnelles</span>
+  <h2>Informations pratiques</h2>
+  <div class="info-grid">
+
+    <div class="info-card">
+      <h3>📅 Date &amp; Horaires</h3>
+      <p>
+        Mardi 17 juin 2026<br>
+        <strong style="color:var(--white)">05h00</strong> (à l'aube) → <strong style="color:var(--white)">12h00</strong><br>
+        Durée totale : 7 heures
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>📍 Lieu</h3>
+      <p>
+        Rue Van der Meersch<br>
+        59229 Téteghem<br>
+        Nord (59) — France
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>👥 Public visé</h3>
+      <p>
+        Nouveaux agents du Men in Black ayant été recrutés par l'organisation et supportant les voyages intergalactiques.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>🎓 Certification</h3>
+      <p>
+        Remise du certificat fictif :<br>
+        <strong style="color:var(--white)">« Agent MIB Niveau 1<br>– Défenseur de la Terre »</strong>
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>🛠 Méthodes pédagogiques</h3>
+      <ul>
+        <li>Études de cas filmiques MIB</li>
+        <li>Simulations scénarisées</li>
+        <li>Quiz interactifs</li>
+        <li>Débriefings collectifs</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>✅ Modalités d'évaluation</h3>
+      <ul>
+        <li>Quiz de connaissances</li>
+        <li>Mise en situation fictive</li>
+        <li>Validation par observation</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CARTE INTERACTIVE
+════════════════════════════════════════════ -->
+<section class="section" id="acces">
+  <span class="section-label">// Localisation de la base</span>
+  <h2>Accès à la base d'opérations</h2>
+  <div class="map-frame">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2513.8!2d2.5750!3d50.9630!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47dc4cf0a5e02f4b%3A0x3456bd1bffaaa3f5!2sRue+Van+der+Meersch%2C+59229+T%C3%A9teghem!5e0!3m2!1sfr!2sfr!4v1718000000000!5m2!1sfr!2sfr"
+      title="Localisation — Rue Van der Meersch, 59229 Téteghem"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     TÉLÉCHARGEMENTS
+════════════════════════════════════════════ -->
+<section class="section" id="docs">
+  <span class="section-label">// Fichiers classifiés</span>
+  <h2>Documents à télécharger</h2>
+  <div class="dl-row">
+    <a href="programme.pdf" class="dl-btn" download aria-label="Télécharger le programme officiel en PDF">
+      <span class="dl-icon" aria-hidden="true">📄</span>
+      <div>
+        <div>Programme officiel</div>
+        <div class="dl-meta">Agent MIB Niveau 1 · PDF</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-in">
+    <div class="footer-brand">⬛ MIB — Men in Black · Formation officielle</div>
+
+    <div class="footer-contact">
+      <strong>Agent Will Smith</strong> — Formateur principal<br>
+      <a href="tel:+33681255388">06 81 25 53 88</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:contact@mib.com">contact@mib.com</a>
+    </div>
+
+    <div class="footer-handicap">
+      <a href="mailto:contact@mib.com" title="Référent handicap de l'organisme de formation MIB">
+        ♿ Politique d'inclusion et de gestion du handicap — Contacter le référent handicap
+      </a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 MIB Training · Document fictif à usage pédagogique ·
+      Inspiré de l'univers cinématographique Men in Black (Sony Pictures / Columbia Pictures) ·
+      Aucune espèce extraterrestre n'a été blessée lors de cette formation.
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<script>
+  /* ── Accordéon ── */
+  document.querySelectorAll('.accord-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.accord-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.accord-item').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.accord-btn').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ── Glitch effect sur H1 ── */
+  const h1 = document.querySelector('header h1');
+  const CHARS = '!<>-_\\/[]{}—=+*^?#@$%';
+  let glitchTimer = null;
+
+  function runGlitch() {
+    const original = h1.innerHTML;
+    let step = 0;
+    clearInterval(glitchTimer);
+    glitchTimer = setInterval(() => {
+      h1.innerHTML = original
+        .replace(/<[^>]+>/g, m => m)   // preserve tags
+        .split('')
+        .map((ch, i) => {
+          if (ch === '<' || ch === '>' || ch === '/') return ch;
+          if (step > i * 0.6) return ch;
+          return CHARS[Math.floor(Math.random() * CHARS.length)];
+        })
+        .join('');
+      step += 5;
+      if (step > original.length * 0.6 + 20) {
+        clearInterval(glitchTimer);
+        h1.innerHTML = original;
+      }
+    }, 35);
+  }
+
+  /* Glitch au chargement */
+  setTimeout(runGlitch, 700);
+
+  /* Glitch au survol */
+  h1.addEventListener('mouseenter', runGlitch);
+</script>
+
+</body>
+</html>
